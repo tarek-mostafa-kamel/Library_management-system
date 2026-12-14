@@ -5,10 +5,12 @@ public class LibraryDataStore_singelton {
 
     private static LibraryDataStore_singelton instance;
 
-    private ArrayList<BOOK> books;
+    private ArrayList<Book> books;
+    private ArrayList<LibraryItem> items;
 
     private LibraryDataStore_singelton() {
-        books = new ArrayList<>();
+        books = new ArrayList<Book>();
+        items = new ArrayList<LibraryItem>();
     }
 
     public static LibraryDataStore_singelton getInstance() {
@@ -20,14 +22,29 @@ public class LibraryDataStore_singelton {
         return instance;
     }
 
-    public void addBook(BOOK book) {
-        books.add(book);
+    public void addBook(Book book) {
+        addItem(book);
+    }
+
+    public void addItem(LibraryItem item) {
+        items.add(item);
+
+        if (item instanceof Book) {
+            books.add((Book) item);
+        }
     }
 
     public void showBooks() {
 
-        for (BOOK book : books) {
+        for (Book book : books) {
             System.out.println(book.getTitle());
+        }
+    }
+
+    public void showItems() {
+
+        for (LibraryItem item : items) {
+            System.out.println(item);
         }
     }
 }

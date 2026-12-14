@@ -2,7 +2,7 @@
 public class BorrowRecord {
 
     private int recordId;
-    private BOOK book;
+    private Book book;
     private Member member;
 
     private int dueDay;
@@ -11,7 +11,7 @@ public class BorrowRecord {
     private OverdueCalculator overdueCalculator;
     private LateFeeCalculator lateFeeCalculator;
 
-    public BorrowRecord(int recordId, BOOK book, Member member,
+    public BorrowRecord(int recordId, Book book, Member member,
                         int dueDay,
                         OverdueCalculator overdueCalculator,
                         LateFeeCalculator lateFeeCalculator) {
