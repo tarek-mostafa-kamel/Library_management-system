@@ -1,10 +1,5 @@
 # 📚 Library Management System
 
-\<p align="center">   A Java-based Library Management System designed to simplify and organize everyday library operations. \</p>
-
-\<p align="center">   ☕ Java \&nbsp; | \&nbsp; 🧩 OOP \&nbsp; | \&nbsp; 🏗️ SOLID Principles \&nbsp; | \&nbsp; 🎯 Design Patterns \</p>
-
----
 
 ## 📖 About the Project
 
