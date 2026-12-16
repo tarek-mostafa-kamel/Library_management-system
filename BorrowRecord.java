@@ -29,6 +29,26 @@ public class BorrowRecord {
         book.setAvailable(true);
     }
 
+    public int getRecordId() {
+        return recordId;
+    }
+
+    public Book getBook() {
+        return book;
+    }
+
+    public Member getMember() {
+        return member;
+    }
+
+    public int getDueDay() {
+        return dueDay;
+    }
+
+    public int getReturnDay() {
+        return returnDay;
+    }
+
     public int getOverdueDays() {
         return overdueCalculator.calculateOverdueDays(dueDay, returnDay);
     }
