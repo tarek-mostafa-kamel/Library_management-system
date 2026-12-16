@@ -27,7 +27,7 @@ public class Main {
         System.out.println(decoratedCalculator.calculateLateFee(0));
 
         BorrowRecord borrowRecord = new BorrowRecord(
-                1,
+                store.nextBorrowRecordId(),
                 borrowedBook,
                 borrower,
                 10,
