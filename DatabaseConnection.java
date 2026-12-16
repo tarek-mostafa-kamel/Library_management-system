@@ -12,6 +12,7 @@ public class DatabaseConnection {
     private DatabaseConnection() {
         openConnection();
         initializeSchema();
+        Logger.getInstance().info("Database schema initialized.");
     }
 
     public static DatabaseConnection getInstance() {
@@ -37,6 +38,7 @@ public class DatabaseConnection {
             try {
                 if (!connection.isClosed()) {
                     connection.close();
+                    Logger.getInstance().info("Database connection closed.");
                 }
             } catch (SQLException ex) {
                 throw new IllegalStateException("Failed to close SQLite connection.", ex);
@@ -48,6 +50,7 @@ public class DatabaseConnection {
         try {
             Class.forName("org.sqlite.JDBC");
             this.connection = DriverManager.getConnection(DB_URL);
+            Logger.getInstance().info("Connected to SQLite database.");
         } catch (ClassNotFoundException ex) {
             throw new IllegalStateException("SQLite JDBC driver not found.", ex);
         } catch (SQLException ex) {

@@ -44,6 +44,7 @@ public class LibraryDataStore_singelton {
                 stmt.setNull(7, Types.VARCHAR);
             }
             stmt.executeUpdate();
+            Logger.getInstance().info("Saved item: " + item.getTitle() + " (" + item.getCopyId() + ")");
         } catch (SQLException ex) {
             throw new IllegalStateException("Failed to save library item.", ex);
         }
@@ -69,6 +70,7 @@ public class LibraryDataStore_singelton {
             stmt.setString(3, user.getPassword());
             stmt.setString(4, user.getRole());
             stmt.executeUpdate();
+            Logger.getInstance().info("Saved user: " + user.getUsername() + " (" + user.getRole() + ")");
         } catch (SQLException ex) {
             throw new IllegalStateException("Failed to save user.", ex);
         }
@@ -85,6 +87,7 @@ public class LibraryDataStore_singelton {
             stmt.setInt(4, record.getDueDay());
             stmt.executeUpdate();
             updateItemAvailability(record.getBook().getCopyId(), record.getBook().getIsAvailable());
+            Logger.getInstance().info("Saved borrow record #" + record.getRecordId());
         } catch (SQLException ex) {
             throw new IllegalStateException("Failed to save borrow record.", ex);
         }
@@ -99,6 +102,7 @@ public class LibraryDataStore_singelton {
             stmt.setInt(3, record.getRecordId());
             stmt.executeUpdate();
             updateItemAvailability(record.getBook().getCopyId(), record.getBook().getIsAvailable());
+            Logger.getInstance().info("Updated return for borrow record #" + record.getRecordId());
         } catch (SQLException ex) {
             throw new IllegalStateException("Failed to update borrow record.", ex);
         }

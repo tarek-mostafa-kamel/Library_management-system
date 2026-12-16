@@ -2,6 +2,10 @@ public class Main {
 
     public static void main(String[] args) {
 
+        Logger logger1 = Logger.getInstance();
+        Logger logger2 = Logger.getInstance();
+        System.out.println("Same Logger instance: " + (logger1 == logger2));
+
         DatabaseConnection db1 = DatabaseConnection.getInstance();
         DatabaseConnection db2 = DatabaseConnection.getInstance();
         System.out.println("Same DatabaseConnection instance: " + (db1 == db2));
@@ -50,6 +54,8 @@ public class Main {
 
         // Protection Proxy demo
         LibraryDatabaseProxy.demo();
+
+        System.out.println("\n--- Application Log Count: " + logger1.getLogs().size() + " ---");
 
         db1.closeConnection();
     }

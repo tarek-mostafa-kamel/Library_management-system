@@ -22,11 +22,13 @@ public class BorrowRecord {
         this.dueDay = dueDay;
         this.overdueCalculator = overdueCalculator;
         this.lateFeeCalculator = lateFeeCalculator;
+        Logger.getInstance().info("BorrowRecord #" + recordId + " created for " + book.getTitle());
     }
 
     public void returnBook(int returnDay) {
         this.returnDay = returnDay;
         book.setAvailable(true);
+        Logger.getInstance().info("BorrowRecord #" + recordId + " returned on day " + returnDay);
     }
 
     public int getRecordId() {
