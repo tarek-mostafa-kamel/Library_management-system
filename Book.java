@@ -13,7 +13,7 @@ public class Book extends LibraryItem {
         this.keywords = new ArrayList<String>();
     }
 
-    private Book(Book source) {
+    protected Book(Book source) {
         super(source);
         this.bookId = source.bookId;
         this.author = source.author;
