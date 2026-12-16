@@ -34,8 +34,10 @@ public final class LibraryDatabaseProxy implements LibraryCatalog {
     @Override
     public void addItem(LibraryItem item) {
         if (!(user instanceof Admin || user instanceof Librarian)) {
+            Logger.getInstance().warn("Access denied for user " + user.getUsername() + " (" + user.getRole() + ") on addItem.");
             throw new SecurityException("Only admins and librarians can add items.");
         }
+        Logger.getInstance().info("Access granted for user " + user.getUsername() + " (" + user.getRole() + ") on addItem.");
         catalog.addItem(item);
     }
 

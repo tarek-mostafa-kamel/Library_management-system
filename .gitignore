@@ -1,3 +1,4 @@
 local/
 *.db
+*.log
 /nbproject/private/
