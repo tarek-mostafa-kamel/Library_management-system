@@ -20,8 +20,19 @@ public class Main {
         store.saveUser(librarian);
         store.saveUser(admin);
 
-        Book borrowedBook = new Book("Java Basics", 1, "Ahmed", "Programming");
+        Book borrowedBook = BookFactory.createBook(
+                "Software Engineering", "Clean Architecture", 1, "Robert Martin"
+        );
+        Book managementBook = BookFactory.createBook(
+                "Management", "The Mythical Man-Month", 2, "Frederick Brooks"
+        );
+        Book aiBook = BookFactory.createBook(
+                "Artificial Intelligence", "AI: A Modern Approach", 3, "Stuart Russell"
+        );
+
         store.addBook(borrowedBook);
+        store.addBook(managementBook);
+        store.addBook(aiBook);
 
         LateFeeCalculator baseCalculator = new DefaultLateFeeCalculator();
         LateFeeCalculator decoratedCalculator =
