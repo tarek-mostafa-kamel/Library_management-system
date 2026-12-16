@@ -148,27 +148,17 @@ This scenario demonstrates the main workflow of the application.
 
 ### Steps
 
-1. **Open / Import the Project:**
-   - Open **Apache NetBeans** and go to **File → New Project...**.
-   - Select **Java with Ant → Java Project with Existing Sources**, then click **Next**.
-   - Set **Project Name** (e.g., `Library_management-system`) and **Project Folder**, then click **Next**.
-   - Under **Source Package Folders**, click **Add Folder...**, select this repository folder (`Library_management-system`), and click **Finish**.
+1. **Open the Project:**
+   - Open **Apache NetBeans** and go to **File -> Open Project...**.
+   - Select the `Library_management-system` folder and click **Open Project**.
+   - All packages (`src/library/...`), the SQLite JDBC driver (`lib/sqlite-jdbc-3.55.0.0.jar`), and run settings (`library.Main`) are already configured.
 
-2. **Add the SQLite JDBC Driver:**
-   - Right-click the project in the **Projects** panel → **Properties**.
-   - Go to **Libraries** → **Classpath** → click **`+` (Add JAR/Folder)**.
-   - Select `lib/sqlite-jdbc-3.55.0.0.jar`.
+2. **Run the Project:**
+   - Press **F6** (or click the **Run Project** button).
+   - NetBeans will automatically create `library.db` and `library.log` in the project directory and display the output in the **Output** window.
 
-3. **Configure Run Settings:**
-   - In **Project Properties**, go to **Run**.
-   - Set **Main Class** to `Main`.
-   - Set **Working Directory** to the `Library_management-system` repository folder so SQLite reads/writes `library.db` in the project directory.
-   - *(Optional on JDK 25)* Set **VM Options** to `--enable-native-access=ALL-UNNAMED` to hide the SQLite native-access warning.
-   - Click **OK**.
-
-4. **Run the Project:**
-   - Press **F6** (or click the green **Run Project** ▶ button).
-   - NetBeans will automatically create `library.db` on the first run and display the output in the **Output** window.
+3. **Export for Submission:**
+   - In NetBeans, go to **File -> Export Project -> To ZIP...** to generate a self-contained NetBeans project archive.
 
 ## 🚀 Future Improvements
 
