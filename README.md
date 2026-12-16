@@ -139,6 +139,37 @@ Imagine Ahmed wants to borrow a book:
 
 This scenario demonstrates the main workflow of the application.
 
+## 🛠️ How to Run in Apache NetBeans
+
+### Prerequisites
+
+- **JDK** (e.g., JDK 17, 21, or 25 — install the JDK before NetBeans).
+- **Apache NetBeans** (use NetBeans 27 or later if running on JDK 25).
+
+### Steps
+
+1. **Open / Import the Project:**
+   - Open **Apache NetBeans** and go to **File → New Project...**.
+   - Select **Java with Ant → Java Project with Existing Sources**, then click **Next**.
+   - Set **Project Name** (e.g., `Library_management-system`) and **Project Folder**, then click **Next**.
+   - Under **Source Package Folders**, click **Add Folder...**, select this repository folder (`Library_management-system`), and click **Finish**.
+
+2. **Add the SQLite JDBC Driver:**
+   - Right-click the project in the **Projects** panel → **Properties**.
+   - Go to **Libraries** → **Classpath** → click **`+` (Add JAR/Folder)**.
+   - Select `lib/sqlite-jdbc-3.55.0.0.jar`.
+
+3. **Configure Run Settings:**
+   - In **Project Properties**, go to **Run**.
+   - Set **Main Class** to `Main`.
+   - Set **Working Directory** to the `Library_management-system` repository folder so SQLite reads/writes `library.db` in the project directory.
+   - *(Optional on JDK 25)* Set **VM Options** to `--enable-native-access=ALL-UNNAMED` to hide the SQLite native-access warning.
+   - Click **OK**.
+
+4. **Run the Project:**
+   - Press **F6** (or click the green **Run Project** ▶ button).
+   - NetBeans will automatically create `library.db` on the first run and display the output in the **Output** window.
+
 ## 🚀 Future Improvements
 
 - 🗄️ Database integration for persistent data storage.
