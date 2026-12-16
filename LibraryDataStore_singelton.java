@@ -26,7 +26,7 @@ public class LibraryDataStore_singelton {
     }
 
     public void addItem(LibraryItem item) {
-        String sql = "INSERT OR IGNORE INTO library_items "
+        String sql = "INSERT INTO library_items "
                 + "(copy_id, item_type, title, category, is_available, book_id, author) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?);";
         try (PreparedStatement stmt = dbConnection.getConnection().prepareStatement(sql)) {
@@ -43,7 +43,9 @@ public class LibraryDataStore_singelton {
                 stmt.setNull(6, Types.INTEGER);
                 stmt.setNull(7, Types.VARCHAR);
             }
-            stmt.executeUpdate();
+            if (stmt.executeUpdate() != 1) {
+                throw new IllegalStateException("Library item was not saved.");
+            }
             Logger.getInstance().info("Saved item: " + item.getTitle() + " (" + item.getCopyId() + ")");
         } catch (SQLException ex) {
             throw new IllegalStateException("Failed to save library item.", ex);
@@ -76,8 +78,21 @@ public class LibraryDataStore_singelton {
         }
     }
 
+    public int nextBorrowRecordId() {
+        String sql = "SELECT COALESCE(MAX(record_id), 0) + 1 FROM borrow_records";
+        try (PreparedStatement stmt = dbConnection.getConnection().prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+            if (!rs.next()) {
+                throw new IllegalStateException("Missing next borrow record ID.");
+            }
+            return Math.toIntExact(rs.getLong(1));
+        } catch (SQLException ex) {
+            throw new IllegalStateException("Failed to get next borrow record ID.", ex);
+        }
+    }
+
     public void saveBorrowRecord(BorrowRecord record) {
-        String sql = "INSERT OR IGNORE INTO borrow_records "
+        String sql = "INSERT INTO borrow_records "
                 + "(record_id, item_copy_id, member_id, due_day, is_returned, late_fee) "
                 + "VALUES (?, ?, ?, ?, 0, 0);";
         try (PreparedStatement stmt = dbConnection.getConnection().prepareStatement(sql)) {

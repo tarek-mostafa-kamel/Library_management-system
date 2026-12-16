@@ -1,10 +1,10 @@
-public abstract class LibraryItem {
+import java.util.UUID;
 
-    private static int nextCopyNumber = 1;
+public abstract class LibraryItem {
 
     private String title;
     private String category;
-    private String copyId;
+    private final String copyId;
     private boolean isAvailable;
 
     protected LibraryItem(String title, String category) {
@@ -23,7 +23,8 @@ public abstract class LibraryItem {
     }
 
     private static String nextCopyId() {
-        return "CPY-" + nextCopyNumber++;
+        // Copy IDs must stay unique across restarts and independent JVMs.
+        return "CPY-" + UUID.randomUUID();
     }
 
     public abstract LibraryItem clone();
