@@ -73,5 +73,34 @@ public class Main {
         System.out.println(bookTemplate.getKeywords());
         store.showItems();
         */
+    
+    LateFeeCalculator baseCalculator =
+        new DefaultLateFeeCalculator();
+
+    LateFeeCalculator decoratedCalculator =
+        new AdditionalLateFeeDecorator(baseCalculator, 10);
+
+    System.out.println(decoratedCalculator.calculateLateFee(3));
+    System.out.println(decoratedCalculator.calculateLateFee(0));
+    
+    Book borrowedBook =
+        new Book("Java Basics", 1, "Ahmed", "Programming");
+
+Member borrower =
+        new Member("Ahmed", "123", 1);
+
+BorrowRecord borrowRecord = new BorrowRecord(
+        1,
+        borrowedBook,
+        borrower,
+        10,
+        new DefaultOverdueCalculator(),
+        decoratedCalculator
+);
+
+borrowRecord.returnBook(13);
+
+System.out.println(borrowRecord.getLateFee());
+    
     }
 }
