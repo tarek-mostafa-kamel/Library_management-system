@@ -101,6 +101,9 @@ BorrowRecord borrowRecord = new BorrowRecord(
 borrowRecord.returnBook(13);
 
 System.out.println(borrowRecord.getLateFee());
+
+    // Protection Proxy demo
+    LibraryDatabaseProxy.demo();
     
     }
 }
