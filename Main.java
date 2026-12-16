@@ -48,6 +48,9 @@ public class Main {
             System.out.println(summary);
         }
 
+        // Protection Proxy demo
+        LibraryDatabaseProxy.demo();
+
         db1.closeConnection();
     }
 }
