@@ -34,6 +34,10 @@ public class LibraryDataStore_singelton {
         }
     }
 
+    public ArrayList<LibraryItem> getItems() {
+        return new ArrayList<LibraryItem>(items);
+    }
+
     public void showBooks() {
 
         for (Book book : books) {

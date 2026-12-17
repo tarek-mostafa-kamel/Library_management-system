@@ -1,0 +1,6 @@
+.git/
+.gitignore
+terraform/
+DockerFile
+Dockerfile
+*.md

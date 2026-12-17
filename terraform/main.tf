@@ -1,8 +1,6 @@
     provider "aws" {
     region = var.aws_region
     }
-
-    # Get Latest Ubuntu 24.04 LTS AMI
     data "aws_ami" "ubuntu" {
     most_recent = true
     owners      = ["099720109477"]
@@ -17,8 +15,6 @@
         values = ["x86_64"]
     }
     }
-
-    # Security Group
     resource "aws_security_group" "library_sg" {
     name        = "library-security-group"
     description = "Allow SSH access"
@@ -38,8 +34,6 @@
         cidr_blocks = ["0.0.0.0/0"]
     }
     }
-
-    # EC2 Instance
     resource "aws_instance" "library_server" {
     ami           = data.aws_ami.ubuntu.id
     instance_type = "t3.micro"
