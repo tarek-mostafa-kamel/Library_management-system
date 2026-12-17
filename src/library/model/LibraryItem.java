@@ -1,6 +1,8 @@
-public abstract class LibraryItem {
+package library.model;
 
-    private static int nextCopyNumber = 1;
+import java.util.UUID;
+
+public abstract class LibraryItem {
 
     private String title;
     private String category;
@@ -23,7 +25,8 @@ public abstract class LibraryItem {
     }
 
     private static String nextCopyId() {
-        return "CPY-" + nextCopyNumber++;
+        // Copy IDs must stay unique across restarts and independent JVMs.
+        return "CPY-" + UUID.randomUUID();
     }
 
     public abstract LibraryItem clone();
@@ -48,6 +51,11 @@ public abstract class LibraryItem {
 
     public void setAvailable(boolean available) {
         isAvailable = available;
+    }
+
+    public void restorePersistedState(String copyId, boolean available) {
+        this.copyId = copyId;
+        this.isAvailable = available;
     }
 
     @Override

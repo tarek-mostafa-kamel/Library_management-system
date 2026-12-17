@@ -1,3 +1,8 @@
+package library.model;
+
+import library.calculator.LateFeeCalculator;
+import library.calculator.OverdueCalculator;
+import library.singleton.Logger;
 
 public class BorrowRecord {
 
@@ -22,11 +27,33 @@ public class BorrowRecord {
         this.dueDay = dueDay;
         this.overdueCalculator = overdueCalculator;
         this.lateFeeCalculator = lateFeeCalculator;
+        Logger.getInstance().info("BorrowRecord #" + recordId + " created for " + book.getTitle());
     }
 
     public void returnBook(int returnDay) {
         this.returnDay = returnDay;
         book.setAvailable(true);
+        Logger.getInstance().info("BorrowRecord #" + recordId + " returned on day " + returnDay);
+    }
+
+    public int getRecordId() {
+        return recordId;
+    }
+
+    public Book getBook() {
+        return book;
+    }
+
+    public Member getMember() {
+        return member;
+    }
+
+    public int getDueDay() {
+        return dueDay;
+    }
+
+    public int getReturnDay() {
+        return returnDay;
     }
 
     public int getOverdueDays() {

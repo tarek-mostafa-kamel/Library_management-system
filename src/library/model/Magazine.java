@@ -1,3 +1,5 @@
+package library.model;
+
 public class Magazine extends LibraryItem {
 
     private int issueNumber;

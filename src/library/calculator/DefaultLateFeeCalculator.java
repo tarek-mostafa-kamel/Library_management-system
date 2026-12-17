@@ -1,3 +1,5 @@
+package library.calculator;
+
 public class DefaultLateFeeCalculator implements LateFeeCalculator {
 
     @Override

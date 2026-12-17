@@ -1,0 +1,6 @@
+local/
+*.db
+*.log
+/nbproject/private/
+/build/
+/dist/

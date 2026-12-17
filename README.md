@@ -1,8 +1,12 @@
 # 📚 Library Management System
 
-\<p align="center">   A Java-based Library Management System designed to simplify and organize everyday library operations. \</p>
+<p align="center">
+  A Java-based Library Management System designed to simplify and organize everyday library operations.
+</p>
 
-\<p align="center">   ☕ Java \&nbsp; | \&nbsp; 🧩 OOP \&nbsp; | \&nbsp; 🏗️ SOLID Principles \&nbsp; | \&nbsp; 🎯 Design Patterns \</p>
+<p align="center">
+  ☕ Java | 🧩 OOP | 🏗️ SOLID Principles | 🎯 Design Patterns
+</p>
 
 ---
 
@@ -12,172 +16,101 @@ The **Library Management System** is a Java application that simulates the daily
 
 The main purpose of this project is to organize how books and members are managed, making it easier to track available books, borrowed books, borrowing records, and late returns.
 
-Instead of handling library operations manually, the system provides a structured approach to managing these activities through different user roles.
-
 ## 👥 User Roles
 
-The system is designed around three main types of users:
-
 ### 👤 1. Member
-
-A Member represents someone who uses the library.
-
-- 📚 View available books.
-- 📥 Borrow books.
-- 📤 Return borrowed books.
-- 🧾 Check borrowing information.
+- View available books.
+- Borrow books.
+- Return borrowed books.
+- Check borrowing information.
 
 ### 🧑‍💼 2. Librarian
-
-A Librarian is responsible for handling the library's daily operations.
-
-- 📖 Manage book-related operations.
-- 🔄 Handle borrowing and returning processes.
-- 📋 Assist with library records.
+- Manage book-related operations.
+- Handle borrowing and returning processes.
+- Assist with library records.
 
 ### 🛡️ 3. Admin
-
-The Admin is responsible for administrative tasks within the system.
-
-- ⚙️ Manage system operations.
-- 👥 Handle user-related administration.
+- Manage system operations.
+- Handle user-related administration.
 
 ## 📚 Book Management
 
-Each book is represented as an object containing information such as:
-
-- 🆔 Book ID
-- 📝 Title
-- ✍️ Author
-- 📌 Availability Status
-
-The system checks the availability of a book before allowing a borrowing operation.
-
-**Example:**
-
-1. A member selects a book.
-2. The system checks whether it is available.
-3. If available, the borrowing process proceeds.
-4. The book's status changes to borrowed.
+Each book is represented as an object containing:
+- Book ID
+- Title
+- Author
+- Availability Status
 
 ## 🔄 Borrowing & Returning Process
 
 The system uses a `BorrowRecord` object to represent each borrowing operation.
 
-A borrowing record connects:
-
-- 📚 The borrowed book.
-- 👤 The member who borrowed it.
-- 📅 The due date.
-- 📆 The actual return date.
-
-This allows the system to track each borrowing operation independently.
+A borrowing record connects the borrowed book, member, due date, and actual return date.
 
 ## 💰 Overdue & Late Fee Calculation
 
-The system handles late book returns through two separate responsibilities.
-
-### 📅 Overdue Calculation
-
-The `OverdueCalculator` determines how many days a book is overdue.
-
-If the book is returned on or before the due date, the overdue days are zero.
-
-### 💵 Late Fee Calculation
-
-The `LateFeeCalculator` calculates the fee based on the number of overdue days.
-
-**Example:**
-
-| Information        |      Value |
-| ------------------ | ---------: |
-| Due Day            |         10 |
-| Return Day         |         14 |
-| Overdue Days       |          4 |
-| Fee Per Day        |      5 EGP |
-| **Total Late Fee** | **20 EGP** |
+The system uses:
+- `OverdueCalculator` to determine overdue days.
+- `LateFeeCalculator` to calculate late fees.
 
 ## 🧩 Object-Oriented Programming
 
-The project demonstrates the main OOP concepts:
-
-- 🔒 **Encapsulation:** Protecting and organizing object data.
-- 🧬 **Inheritance:** Sharing common properties and behavior between user classes.
-- 🎭 **Polymorphism:** Using different user types through a common parent type.
-- 🧱 **Abstraction:** Defining common behavior through abstract classes and interfaces.
+- **Encapsulation:** Protecting object data.
+- **Inheritance:** Sharing properties and behavior.
+- **Polymorphism:** Using different user types through a common parent.
+- **Abstraction:** Defining common behavior through abstract classes and interfaces.
 
 ## 🏗️ SOLID Principles
 
-The project applies the five SOLID principles:
-
-| Principle                     | Description                                                  |
-| ----------------------------- | ------------------------------------------------------------ |
-| **S** – Single Responsibility | Each class has a specific responsibility.                    |
-| **O** – Open/Closed           | Classes can be extended without unnecessary modification.    |
-| **L** – Liskov Substitution   | Subclasses can replace their parent types.                   |
-| **I** – Interface Segregation | Interfaces should focus on specific responsibilities.        |
-| **D** – Dependency Inversion  | Depend on abstractions rather than concrete implementations. |
+| Principle | Description |
+|---|---|
+| Single Responsibility | Each class has a specific responsibility. |
+| Open/Closed | Classes can be extended without unnecessary modification. |
+| Liskov Substitution | Subclasses can replace their parent types. |
+| Interface Segregation | Interfaces focus on specific responsibilities. |
+| Dependency Inversion | Depend on abstractions rather than concrete implementations. |
 
 ## 🎯 Design Patterns
 
-The project demonstrates five design patterns:
+| Pattern | Purpose |
+|---|---|
+| Singleton | Provides a shared instance. |
+| Factory Method | Creates different types of objects. |
+| Proxy | Controls access to objects. |
+| Adapter | Makes incompatible interfaces work together. |
+| Decorator | Adds responsibilities dynamically. |
 
-| Pattern           | Purpose                                                 |
-| ----------------- | ------------------------------------------------------- |
-| 🔹 Singleton      | Provides a shared instance for library data management. |
-| 🔹 Factory Method | Creates different types of library users.               |
-| 🔹 Proxy          | Controls access to objects and operations.              |
-| 🔹 Adapter        | Makes incompatible interfaces work together.            |
-| 🔹 Decorator      | Adds responsibilities to objects dynamically.           |
+## 🛠️ How to Run in Apache NetBeans
+
+### Prerequisites
+- JDK 17 or later.
+- Apache NetBeans.
+ 
+### Steps
+
+1. Open Apache NetBeans.
+2. Go to **File → Open Project**.
+3. Select the project folder.
+4. Press **F6** or click **Run Project**.
+
+The SQLite JDBC driver is included in the `lib` directory.
 
 ## 🎬 Example Scenario
 
 Imagine Ahmed wants to borrow a book:
 
-1. 👤 Ahmed enters the system as a Member.
-2. 📚 He selects an available book.
-3. 🧾 The system creates a borrowing record.
-4. 🔄 The book's status changes to borrowed.
-5. 📤 Ahmed returns the book.
-6. 📅 The system checks the return date.
-7. 💰 If the book is late, the system calculates the late fee.
-
-This scenario demonstrates the main workflow of the application.
+1. Ahmed enters the system as a Member.
+2. He selects an available book.
+3. The system creates a borrowing record.
+4. The book's status changes to borrowed.
+5. Ahmed returns the book.
+6. The system checks the return date.
+7. If the book is late, the system calculates the late fee.
 
 ## 🚀 Future Improvements
 
-- 🗄️ Database integration for persistent data storage.
+- 🗄️ Database integration and improvements.
+- 🖥️ Graphical User Interface (GUI).
 - 🔐 Authentication and authorization.
 - 🔎 Advanced book search and filtering.
 - ☁️ Deployment using Docker and AWS.
-
-## 🖥️ Running the application
-
-The project includes a simple Swing interface for adding books, viewing the inventory, and changing a book's availability.
-
-From the project directory, compile and run with:
-
-```bash
-javac *.java
-java Main
-```
-
-The inventory is stored in memory and will reset when the application is closed.
-
-## Docker
-
-Build the container image:
-
-```bash
-docker build -t library-management .
-```
-
-On Linux, run the Swing interface with X11 forwarding:
-
-```bash
-xhost +local:docker
-docker run --rm \
-  -e DISPLAY=$DISPLAY \
-  -v /tmp/.X11-unix:/tmp/.X11-unix \
-  library-management
-```

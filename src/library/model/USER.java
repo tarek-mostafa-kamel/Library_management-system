@@ -1,3 +1,5 @@
+package library.model;
+
 public abstract class USER {
     protected String username;
     protected String password;
