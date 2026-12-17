@@ -6,7 +6,7 @@ public abstract class LibraryItem {
 
     private String title;
     private String category;
-    private final String copyId;
+    private String copyId;
     private boolean isAvailable;
 
     protected LibraryItem(String title, String category) {
@@ -51,6 +51,11 @@ public abstract class LibraryItem {
 
     public void setAvailable(boolean available) {
         isAvailable = available;
+    }
+
+    public void restorePersistedState(String copyId, boolean available) {
+        this.copyId = copyId;
+        this.isAvailable = available;
     }
 
     @Override

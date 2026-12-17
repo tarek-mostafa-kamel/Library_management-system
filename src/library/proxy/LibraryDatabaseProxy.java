@@ -1,5 +1,6 @@
 package library.proxy;
 
+import java.util.List;
 import java.util.Objects;
 import library.factory.UserFactory;
 import library.model.Admin;
@@ -11,11 +12,17 @@ import library.singleton.Logger;
 
 public final class LibraryDatabaseProxy implements LibraryCatalog {
     private final USER user;
-    private final LibraryCatalog catalog;
+    private LibraryCatalog catalog;
 
     public LibraryDatabaseProxy(USER user) {
         this.user = Objects.requireNonNull(user, "user");
-        this.catalog = new RealLibraryCatalog();
+    }
+
+    private LibraryCatalog getCatalog() {
+        if (catalog == null) {
+            catalog = new RealLibraryCatalog();
+        }
+        return catalog;
     }
 
     @Override
@@ -25,12 +32,17 @@ public final class LibraryDatabaseProxy implements LibraryCatalog {
             throw new SecurityException("Only admins and librarians can add items.");
         }
         Logger.getInstance().info("Access granted for user " + user.getUsername() + " (" + user.getRole() + ") on addItem.");
-        catalog.addItem(item);
+        getCatalog().addItem(item);
+    }
+
+    @Override
+    public List<LibraryItem> getItems() {
+        return getCatalog().getItems();
     }
 
     @Override
     public void showItems() {
-        catalog.showItems();
+        getCatalog().showItems();
     }
 
     public static void main(String[] args) {
@@ -53,7 +65,7 @@ public final class LibraryDatabaseProxy implements LibraryCatalog {
             System.out.println("Member denied: " + denied.getMessage());
         }
 
-        System.out.println("Items visible to the member:");
+        System.out.println("Items visible to the member: " + memberCatalog.getItems().size());
         memberCatalog.showItems();
     }
 }

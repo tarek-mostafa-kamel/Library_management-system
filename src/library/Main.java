@@ -8,8 +8,10 @@ import library.factory.BookFactory;
 import library.factory.UserFactory;
 import library.model.Book;
 import library.model.BorrowRecord;
+import library.model.LibraryItem;
 import library.model.Member;
 import library.model.USER;
+import library.proxy.LibraryCatalog;
 import library.proxy.LibraryDatabaseProxy;
 import library.singleton.DatabaseConnection;
 import library.singleton.LibraryDataStore_singelton;
@@ -47,9 +49,10 @@ public class Main {
                 "Artificial Intelligence", "AI: A Modern Approach", 3, "Stuart Russell"
         );
 
-        store.addBook(borrowedBook);
-        store.addBook(managementBook);
-        store.addBook(aiBook);
+        LibraryCatalog staffCatalog = new LibraryDatabaseProxy(librarian);
+        staffCatalog.addItem(borrowedBook);
+        staffCatalog.addItem(managementBook);
+        staffCatalog.addItem(aiBook);
 
         LateFeeCalculator baseCalculator = new DefaultLateFeeCalculator();
         LateFeeCalculator decoratedCalculator =
@@ -72,8 +75,11 @@ public class Main {
         store.updateBorrowReturn(borrowRecord);
         System.out.println(borrowRecord.getLateFee());
 
-        System.out.println("\n--- Books in SQLite ---");
-        store.showBooks();
+        System.out.println("\n--- Catalog Items via Member Proxy ---");
+        LibraryCatalog memberCatalog = new LibraryDatabaseProxy(borrower);
+        for (LibraryItem item : memberCatalog.getItems()) {
+            System.out.println(item.getCategory() + " | " + item + " | Available: " + item.getIsAvailable());
+        }
 
         System.out.println("\n--- Borrow Records in SQLite ---");
         for (String summary : store.getBorrowRecordSummaries()) {

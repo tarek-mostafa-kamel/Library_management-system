@@ -6,9 +6,14 @@ import java.sql.SQLException;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
+import library.model.ArtificialIntelligenceBook;
 import library.model.Book;
 import library.model.BorrowRecord;
+import library.model.DVD;
 import library.model.LibraryItem;
+import library.model.Magazine;
+import library.model.ManagementBook;
+import library.model.SoftwareEngineeringBook;
 import library.model.USER;
 
 public class LibraryDataStore_singelton {
@@ -182,5 +187,50 @@ public class LibraryDataStore_singelton {
             throw new IllegalStateException("Failed to read borrow records.", ex);
         }
         return summaries;
+    }
+
+    public List<LibraryItem> getAllItems() {
+        String sql = "SELECT copy_id, item_type, title, category, is_available, book_id, author "
+                + "FROM library_items ORDER BY title, copy_id;";
+        List<LibraryItem> items = new ArrayList<LibraryItem>();
+        try (PreparedStatement stmt = dbConnection.getConnection().prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                String copyId = rs.getString("copy_id");
+                String itemType = rs.getString("item_type");
+                String title = rs.getString("title");
+                String category = rs.getString("category");
+                boolean isAvailable = rs.getInt("is_available") == 1;
+
+                LibraryItem item;
+                if ("Book".equalsIgnoreCase(itemType)) {
+                    int bookId = rs.getInt("book_id");
+                    String author = rs.getString("author");
+                    item = createBookByCategory(category, title, bookId, author);
+                } else if ("DVD".equalsIgnoreCase(itemType)) {
+                    item = new DVD(title, category, "", 0);
+                } else if ("Magazine".equalsIgnoreCase(itemType)) {
+                    item = new Magazine(title, category, 0, "");
+                } else {
+                    continue;
+                }
+                item.restorePersistedState(copyId, isAvailable);
+                items.add(item);
+            }
+        } catch (SQLException ex) {
+            throw new IllegalStateException("Failed to load library items.", ex);
+        }
+        return items;
+    }
+
+    private Book createBookByCategory(String category, String title, int bookId, String author) {
+        if ("Software Engineering".equalsIgnoreCase(category)) {
+            return new SoftwareEngineeringBook(title, bookId, author);
+        } else if ("Management".equalsIgnoreCase(category)) {
+            return new ManagementBook(title, bookId, author);
+        } else if ("Artificial Intelligence".equalsIgnoreCase(category)) {
+            return new ArtificialIntelligenceBook(title, bookId, author);
+        }
+        return new Book(title, bookId, author, category);
     }
 }
